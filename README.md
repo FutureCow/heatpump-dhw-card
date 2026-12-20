@@ -21,13 +21,13 @@ session_cost_sensor: sensor.dhw_session_cost
 next_heating_sensor: sensor.dhw_next_heating
 power_sensor: sensor.dhw_power_w              # optioneel
 heat_up_sensor: sensor.dhw_heat_up_duration_min  # optioneel
-price_forecast_sensor: sensor.zonneplan_current_electricity_tariff  # voor prijsgrafiek
+price_forecast_sensor: sensor.zonneplan_current_quarter_hourly_electricity_tariff  # voor prijsgrafiek, zelfde sensor als in de integratie
 target_temp_sensor: number.boiler_setpoint    # optioneel
 heat_now_button: button.heat_pump_dhw_zet_aan  # optioneel
 solar_switch: switch.dhw_solar_mode
 price_switch: switch.dhw_price_mode
 boost_switch: switch.dhw_boost_mode
-vacation_switch: switch.dhw_vacation_mode
+vacation_switch: switch.dhw_on_vacation
 legionella_switch: switch.dhw_legionella_mode
 ```
 
