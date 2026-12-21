@@ -4,21 +4,21 @@
  * Configuratie:
  *   type: custom:heatpump-dhw-card
  *   title: Warmtepomp Boiler           # optioneel
- *   temp_sensor: sensor.dhw_boiler_temp
- *   mode_sensor: sensor.dhw_active_mode
- *   status_sensor: sensor.dhw_status_text
- *   power_sensor: sensor.dhw_power_w          # optioneel
- *   session_kwh_sensor: sensor.dhw_session_kwh
- *   session_cost_sensor: sensor.dhw_session_cost
- *   next_heating_sensor: sensor.dhw_next_heating
+ *   temp_sensor: sensor.heat_pump_dhw_boiler_temperatuur
+ *   mode_sensor: sensor.heat_pump_dhw_actieve_modus
+ *   status_sensor: sensor.heat_pump_dhw_status
+ *   power_sensor: sensor.heat_pump_dhw_huidig_vermogen  # optioneel
+ *   session_kwh_sensor: sensor.heat_pump_dhw_sessie_energie
+ *   session_cost_sensor: sensor.heat_pump_dhw_sessie_kosten
+ *   next_heating_sensor: sensor.heat_pump_dhw_volgende_verwarming
  *   price_forecast_sensor: sensor.dynamic_electricity_price  # voor prijsgrafiek
  *   target_temp_sensor: number.boiler_setpoint  # optioneel, doeltemperatuur
- *   solar_switch: switch.dhw_solar_mode
- *   price_switch: switch.dhw_price_mode
- *   boost_switch: switch.dhw_boost_mode
- *   vacation_switch: switch.dhw_on_vacation
- *   legionella_switch: switch.dhw_legionella_mode
- *   manual_switch: switch.dhw_manual_mode   # grote aan/uit knop bovenaan
+ *   solar_switch: switch.heat_pump_dhw_zonne_energie_modus
+ *   price_switch: switch.heat_pump_dhw_schema_prijs_modus
+ *   boost_switch: switch.heat_pump_dhw_boost_modus
+ *   vacation_switch: switch.heat_pump_dhw_op_vakantie
+ *   legionella_switch: switch.heat_pump_dhw_legionella_preventie
+ *   manual_switch: switch.heat_pump_dhw_handmatig_verwarmen  # grote aan/uit knop bovenaan
  */
 
 const MODE_COLORS = {
@@ -470,21 +470,21 @@ class HeatpumpDhwCard extends HTMLElement {
     return {
       type: "custom:heatpump-dhw-card",
       title: "Warmtepomp Boiler",
-      temp_sensor: "sensor.dhw_boiler_temp",
-      mode_sensor: "sensor.dhw_active_mode",
-      status_sensor: "sensor.dhw_status_text",
-      power_sensor: "sensor.dhw_power_w",
-      session_kwh_sensor: "sensor.dhw_session_kwh",
-      session_cost_sensor: "sensor.dhw_session_cost",
-      next_heating_sensor: "sensor.dhw_next_heating",
+      temp_sensor: "sensor.heat_pump_dhw_boiler_temperatuur",
+      mode_sensor: "sensor.heat_pump_dhw_actieve_modus",
+      status_sensor: "sensor.heat_pump_dhw_status",
+      power_sensor: "sensor.heat_pump_dhw_huidig_vermogen",
+      session_kwh_sensor: "sensor.heat_pump_dhw_sessie_energie",
+      session_cost_sensor: "sensor.heat_pump_dhw_sessie_kosten",
+      next_heating_sensor: "sensor.heat_pump_dhw_volgende_verwarming",
       price_forecast_sensor: "sensor.dynamic_electricity_price",
       target_temp_sensor: "",
-      solar_switch: "switch.dhw_solar_mode",
-      price_switch: "switch.dhw_price_mode",
-      boost_switch: "switch.dhw_boost_mode",
-      vacation_switch: "switch.dhw_on_vacation",
-      legionella_switch: "switch.dhw_legionella_mode",
-      manual_switch: "",
+      solar_switch: "switch.heat_pump_dhw_zonne_energie_modus",
+      price_switch: "switch.heat_pump_dhw_schema_prijs_modus",
+      boost_switch: "switch.heat_pump_dhw_boost_modus",
+      vacation_switch: "switch.heat_pump_dhw_op_vakantie",
+      legionella_switch: "switch.heat_pump_dhw_legionella_preventie",
+      manual_switch: "switch.heat_pump_dhw_handmatig_verwarmen",
     };
   }
 }

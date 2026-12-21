@@ -101,6 +101,14 @@ test("a button follows its switch", () => {
   assert.match(change(card, "switch.manual", "on").join(""), /● AAN/);
 });
 
+test("a new card starts with the names from the README", () => {
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const documented = Object.fromEntries([...readme.matchAll(/^(\w+): (\w+\.heat_pump_dhw_\w+)/gm)].map(m => [m[1], m[2]]));
+  const example = Card.getStubConfig();
+  assert.ok(Object.keys(documented).length);
+  assert.deepEqual(Object.fromEntries(Object.keys(documented).map(option => [option, example[option]])), documented);
+});
+
 test("a click on a button toggles its switch, a click beside it does nothing", () => {
   const card = cardWith(), calls = [];
   card._hass.callService = async (domain, service, data) => { calls.push([domain, service, data.entity_id]); };
