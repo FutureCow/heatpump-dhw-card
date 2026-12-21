@@ -10,25 +10,28 @@ Lovelace dashboard card voor de [Heat Pump DHW](https://github.com/FutureCow/ha-
 
 ## Configuratie
 
+De namen beginnen met de naam van het apparaat in Home Assistant, standaard "Heat Pump DHW". Heb je het hernoemd, dan zie je op de pagina van het apparaat hoe de entiteiten bij jou heten.
+
+Alleen `temp_sensor` is verplicht. Zonder `mode_sensor` staat er altijd "Standby"; de andere onderdelen blijven weg als je ze niet invult. Een naam die niet klopt geeft geen foutmelding: met een verkeerde `status_sensor` ontbreekt bijvoorbeeld de statusregel, en een knop met een verkeerde naam doet niets.
+
 ```yaml
 type: custom:heatpump-dhw-card
 title: Warmtepomp Boiler
-temp_sensor: sensor.dhw_boiler_temp
-mode_sensor: sensor.dhw_active_mode
-status_sensor: sensor.dhw_status_text
-session_kwh_sensor: sensor.dhw_session_kwh
-session_cost_sensor: sensor.dhw_session_cost
-next_heating_sensor: sensor.dhw_next_heating
-power_sensor: sensor.dhw_power_w              # optioneel
-heat_up_sensor: sensor.dhw_heat_up_duration_min  # optioneel
-price_forecast_sensor: sensor.zonneplan_current_quarter_hourly_electricity_tariff  # voor prijsgrafiek, zelfde sensor als in de integratie
-target_temp_sensor: number.boiler_setpoint    # optioneel
-heat_now_button: button.heat_pump_dhw_zet_aan  # optioneel
-solar_switch: switch.dhw_solar_mode
-price_switch: switch.dhw_price_mode
-boost_switch: switch.dhw_boost_mode
-vacation_switch: switch.dhw_on_vacation
-legionella_switch: switch.dhw_legionella_mode
+temp_sensor: sensor.heat_pump_dhw_boiler_temperatuur
+mode_sensor: sensor.heat_pump_dhw_actieve_modus
+status_sensor: sensor.heat_pump_dhw_status
+power_sensor: sensor.heat_pump_dhw_huidig_vermogen
+session_kwh_sensor: sensor.heat_pump_dhw_sessie_energie
+session_cost_sensor: sensor.heat_pump_dhw_sessie_kosten
+next_heating_sensor: sensor.heat_pump_dhw_volgende_verwarming  # ook voor de geplande uren in de grafiek
+price_forecast_sensor: sensor.zonneplan_current_quarter_hourly_electricity_tariff  # voor de prijsgrafiek, dezelfde sensor als in de integratie
+target_temp_sensor: number.boiler_setpoint  # de doeltemperatuur van de boiler zelf
+manual_switch: switch.heat_pump_dhw_handmatig_verwarmen  # grote knop
+solar_switch: switch.heat_pump_dhw_zonne_energie_modus
+price_switch: switch.heat_pump_dhw_schema_prijs_modus
+boost_switch: switch.heat_pump_dhw_boost_modus
+vacation_switch: switch.heat_pump_dhw_op_vakantie
+legionella_switch: switch.heat_pump_dhw_legionella_preventie
 ```
 
 Zie de [integratie documentatie](https://github.com/FutureCow/ha-heatpump-dhw) voor alle opties.
